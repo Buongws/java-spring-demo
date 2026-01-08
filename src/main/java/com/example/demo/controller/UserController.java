@@ -3,6 +3,7 @@ package com.example.demo.controller;
 
 import com.example.demo.dto.ApiResponse;
 import com.example.demo.dto.UserCreationRequest;
+import com.example.demo.dto.UserUpdateRequest;
 import com.example.demo.entity.Users;
 import com.example.demo.service.UserService;
 import jakarta.validation.Valid;
@@ -37,14 +38,14 @@ public class UserController {
     }
 
     @PutMapping("/{userId}")
-    Users updateUser(@PathVariable String userId, @RequestBody UserCreationRequest request) {
+    Users updateUser(@PathVariable String userId, @RequestBody UserUpdateRequest request) {
         Users existingUser = userService.getUserById(userId);
         existingUser.setPassword(request.getPassword());
 
         existingUser.setFirstName(request.getFirstName());
         existingUser.setLastName(request.getLastName());
         existingUser.setDob(request.getDob());
-        return userService.updateUser(  userId,request);
+        return userService.updateUser(  userId, request);
     }
 
     @DeleteMapping("/{userId}")
