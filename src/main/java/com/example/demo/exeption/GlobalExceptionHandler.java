@@ -1,7 +1,7 @@
 package com.example.demo.exeption;
 
 
-import com.example.demo.dto.ApiResponse;
+import com.example.demo.dto.request.ApiResponse;
 import jakarta.validation.ConstraintViolation;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;

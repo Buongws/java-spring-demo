@@ -1,7 +1,6 @@
-package com.example.demo.dto;
+package com.example.demo.dto.request;
 
 import java.time.LocalDate;
-import java.util.List;
 
 
 import lombok.*;

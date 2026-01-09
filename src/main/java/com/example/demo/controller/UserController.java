@@ -1,25 +1,27 @@
 package com.example.demo.controller;
 
 
-import com.example.demo.dto.ApiResponse;
-import com.example.demo.dto.UserCreationRequest;
-import com.example.demo.dto.UserUpdateRequest;
-import com.example.demo.entity.Users;
+import com.example.demo.dto.request.ApiResponse;
+import com.example.demo.dto.request.UserCreationRequest;
+import com.example.demo.dto.request.UserUpdateRequest;
+import com.example.demo.dto.response.UserResponse;
+import com.example.demo.entity.User;
 import com.example.demo.service.UserService;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
 @RestController
 @RequestMapping("/api/users")
+@RequiredArgsConstructor
+@FieldDefaults(level = lombok.AccessLevel.PRIVATE, makeFinal = true)
 public class UserController {
-    @Autowired
-    private UserService userService;
+    UserService userService;
 
     @PostMapping
-    ApiResponse<Users> createUser(@RequestBody @Valid UserCreationRequest request) {
+    ApiResponse<User> createUser(@RequestBody @Valid UserCreationRequest request) {
         ApiResponse response = new ApiResponse();
         response.setResult(userService.createUser(request));
         response.setCode(201);
@@ -28,29 +30,24 @@ public class UserController {
     }
 
     @GetMapping
-    List<Users> getUsers() {
+    List<UserResponse> getUsers(){
         return userService.getAllUsers();
     }
 
     @GetMapping("/{userId}")
-    Users getUserById(@PathVariable String userId) {
-        return userService.getUserById(userId);
+    UserResponse getUser(@PathVariable("userId") String userId){
+        return userService.getUser(userId);
     }
 
     @PutMapping("/{userId}")
-    Users updateUser(@PathVariable String userId, @RequestBody UserUpdateRequest request) {
-        Users existingUser = userService.getUserById(userId);
-        existingUser.setPassword(request.getPassword());
-
-        existingUser.setFirstName(request.getFirstName());
-        existingUser.setLastName(request.getLastName());
-        existingUser.setDob(request.getDob());
-        return userService.updateUser(  userId, request);
+    UserResponse updateUser(@PathVariable String userId, @RequestBody UserUpdateRequest request){
+        return userService.updateUser(userId, request);
     }
 
     @DeleteMapping("/{userId}")
-    Users deleteUser(@PathVariable String userId) {
-        return userService.deleteUser(userId);
+    String deleteUser(@PathVariable String userId){
+        userService.deleteUser(userId);
+        return "User has been deleted";
     }
 
 }

@@ -1,14 +1,12 @@
 package com.example.demo.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 import java.time.LocalDate;
 
 @Entity
-public class Users {
+@Table(name = "app_users")
+public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
